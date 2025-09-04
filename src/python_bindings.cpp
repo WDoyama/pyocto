@@ -73,7 +73,9 @@ PYBIND11_MODULE(_core, m) {
                      &VelocityModel1D::association_cutoff_distance)
       .def_readwrite("location_cutoff_distance",
                      &VelocityModel1D::location_cutoff_distance)
-      .def_readwrite("tolerance", &VelocityModel1D::tolerance);
+      .def_readwrite("tolerance", &VelocityModel1D::tolerance)
+      .def("travel_time", py::overload_cast<double,double,char>(&VelocityModel1D::travel_time))
+      .def("elevation_correction", &VelocityModel1D::elevation_correction, py::return_value_policy::copy);
 
   py::class_<Pick>(m, "Pick")
       .def(py::init<int, double, std::string, char>())
